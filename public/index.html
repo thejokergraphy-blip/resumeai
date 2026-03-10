@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeAI — Build. Optimize. Get Hired.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ░░░ NAVBAR ░░░ -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon">◈</span>
+    <span class="logo-text">Resume<em>AI</em></span>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-tab="home">Home</button>
+    <button class="nav-tab" data-tab="builder">Build Resume</button>
+    <button class="nav-tab" data-tab="analyzer">ATS Analyzer</button>
+    <button class="nav-tab" data-tab="interview">AI Interview</button>
+  </div>
+  <div class="nav-badge">No Login Required</div>
+</nav>
+
+<!-- ░░░ HOME ░░░ -->
+<section id="tab-home" class="tab-section active">
+  <div class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-pill">✦ AI-Powered Career Tools</div>
+      <h1 class="hero-title">Land Your<br /><span class="gradient-text">Dream Job</span><br />with AI</h1>
+      <p class="hero-sub">Build ATS-optimized resumes, analyze compatibility scores, and ace interviews with your personal AI coach. No signup. No fluff.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="switchTab('builder')">Build Resume Free →</button>
+        <button class="btn-ghost" onclick="switchTab('analyzer')">Analyze My Resume</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">98%</span><span class="stat-label">ATS Pass Rate</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">10x</span><span class="stat-label">Interview Callbacks</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">3 min</span><span class="stat-label">Resume Built</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="resume-card floating">
+        <div class="rc-header">
+          <div class="rc-avatar">JS</div>
+          <div>
+            <div class="rc-name">Jane Smith</div>
+            <div class="rc-title">Senior Product Designer</div>
+          </div>
+          <div class="ats-badge">ATS 97%</div>
+        </div>
+        <div class="rc-bars">
+          <div class="rc-bar-row"><span>Skills Match</span><div class="rc-bar"><div class="rc-fill" style="width:94%"></div></div><span>94%</span></div>
+          <div class="rc-bar-row"><span>Keywords</span><div class="rc-bar"><div class="rc-fill" style="width:87%"></div></div><span>87%</span></div>
+          <div class="rc-bar-row"><span>Formatting</span><div class="rc-bar"><div class="rc-fill" style="width:100%"></div></div><span>100%</span></div>
+        </div>
+        <div class="rc-tags">
+          <span class="tag">Figma</span><span class="tag">UX Research</span><span class="tag">Prototyping</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="features-section">
+    <h2 class="section-title">Everything You Need<br /><span class="gradient-text">to Get Hired</span></h2>
+    <div class="features-grid">
+      <div class="feature-card" onclick="switchTab('builder')">
+        <div class="feature-icon">⚡</div>
+        <h3>AI Resume Builder</h3>
+        <p>Craft ATS-optimized resumes with AI-generated content, smart suggestions, and professional templates. Export to PDF instantly.</p>
+        <span class="feature-link">Start Building →</span>
+      </div>
+      <div class="feature-card" onclick="switchTab('analyzer')">
+        <div class="feature-icon">🎯</div>
+        <h3>ATS Score Analyzer</h3>
+        <p>Upload your existing resume and get a detailed ATS compatibility report with actionable fixes and keyword optimization.</p>
+        <span class="feature-link">Analyze Resume →</span>
+      </div>
+      <div class="feature-card" onclick="switchTab('interview')">
+        <div class="feature-icon">🎤</div>
+        <h3>AI Interview Coach</h3>
+        <p>Practice real interviews with live video, voice recognition, and AI feedback. Get scored on your answers in real-time.</p>
+        <span class="feature-link">Start Interview →</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Career Assistant</h3>
+        <p>Ask anything about your career, resume writing tips, salary negotiation, or interview strategies. Available 24/7.</p>
+        <span class="feature-link" onclick="openChat()">Chat Now →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ BUILDER ░░░ -->
+<section id="tab-builder" class="tab-section">
+  <div class="page-header">
+    <h1>AI Resume <span class="gradient-text">Builder</span></h1>
+    <p>Fill in your details. AI will optimize every section for ATS systems.</p>
+  </div>
+
+  <div class="builder-layout">
+    <!-- Form Side -->
+    <div class="builder-form" id="builderForm">
+      <!-- Progress -->
+      <div class="progress-bar-wrap">
+        <div class="progress-steps">
+          <div class="pstep active" data-step="0">Contact</div>
+          <div class="pstep" data-step="1">Summary</div>
+          <div class="pstep" data-step="2">Experience</div>
+          <div class="pstep" data-step="3">Education</div>
+          <div class="pstep" data-step="4">Skills</div>
+          <div class="pstep" data-step="5">Extras</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:16%"></div></div>
+      </div>
+
+      <!-- Step 0: Contact -->
+      <div class="form-step active" id="step-0">
+        <h3 class="step-title">📋 Contact Information</h3>
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label>First Name *</label>
+            <input type="text" id="firstName" placeholder="Jane" />
+          </div>
+          <div class="field-group">
+            <label>Last Name *</label>
+            <input type="text" id="lastName" placeholder="Smith" />
+          </div>
+          <div class="field-group">
+            <label>Professional Title *</label>
+            <input type="text" id="jobTitle" placeholder="Senior Software Engineer" />
+          </div>
+          <div class="field-group">
+            <label>Email *</label>
+            <input type="email" id="email" placeholder="jane@example.com" />
+          </div>
+          <div class="field-group">
+            <label>Phone</label>
+            <input type="tel" id="phone" placeholder="+1 (555) 000-0000" />
+          </div>
+          <div class="field-group">
+            <label>Location</label>
+            <input type="text" id="location" placeholder="San Francisco, CA" />
+          </div>
+          <div class="field-group">
+            <label>LinkedIn URL</label>
+            <input type="text" id="linkedin" placeholder="linkedin.com/in/janesmith" />
+          </div>
+          <div class="field-group">
+            <label>Portfolio / GitHub</label>
+            <input type="text" id="portfolio" placeholder="github.com/janesmith" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: Summary -->
+      <div class="form-step" id="step-1">
+        <h3 class="step-title">✍️ Professional Summary</h3>
+        <div class="field-group">
+          <label>Target Job Title (for AI optimization)</label>
+          <input type="text" id="targetJobTitle" placeholder="e.g. Frontend Developer at Google" />
+        </div>
+        <div class="field-group">
+          <label>Professional Summary</label>
+          <textarea id="summary" rows="5" placeholder="Write your professional summary here, or let AI generate one..."></textarea>
+        </div>
+        <button class="btn-ai" onclick="generateSummary()">
+          <span class="ai-spark">✦</span> Generate AI Summary
+        </button>
+      </div>
+
+      <!-- Step 2: Experience -->
+      <div class="form-step" id="step-2">
+        <h3 class="step-title">💼 Work Experience</h3>
+        <div id="experienceList"></div>
+        <button class="btn-secondary" onclick="addExperience()">+ Add Experience</button>
+      </div>
+
+      <!-- Step 3: Education -->
+      <div class="form-step" id="step-3">
+        <h3 class="step-title">🎓 Education</h3>
+        <div id="educationList"></div>
+        <button class="btn-secondary" onclick="addEducation()">+ Add Education</button>
+      </div>
+
+      <!-- Step 4: Skills -->
+      <div class="form-step" id="step-4">
+        <h3 class="step-title">⚙️ Skills</h3>
+        <div class="field-group">
+          <label>Technical Skills</label>
+          <input type="text" id="techSkills" placeholder="JavaScript, React, Node.js, Python, AWS..." />
+          <span class="field-hint">Separate with commas</span>
+        </div>
+        <div class="field-group">
+          <label>Soft Skills</label>
+          <input type="text" id="softSkills" placeholder="Leadership, Communication, Problem Solving..." />
+        </div>
+        <div class="field-group">
+          <label>Tools & Platforms</label>
+          <input type="text" id="tools" placeholder="Git, Docker, Jira, Figma, Salesforce..." />
+        </div>
+        <div class="field-group">
+          <label>Languages</label>
+          <input type="text" id="languages" placeholder="English (Native), Spanish (Fluent)..." />
+        </div>
+        <button class="btn-ai" onclick="generateSkills()">
+          <span class="ai-spark">✦</span> Enhance Skills with AI
+        </button>
+      </div>
+
+      <!-- Step 5: Extras -->
+      <div class="form-step" id="step-5">
+        <h3 class="step-title">🏆 Certifications & Extras</h3>
+        <div class="field-group">
+          <label>Certifications</label>
+          <textarea id="certifications" rows="3" placeholder="AWS Certified Developer (2023), Google Cloud Professional (2022)..."></textarea>
+        </div>
+        <div class="field-group">
+          <label>Projects</label>
+          <textarea id="projects" rows="3" placeholder="Project name — Brief description and impact..."></textarea>
+        </div>
+        <div class="field-group">
+          <label>Awards & Achievements</label>
+          <textarea id="awards" rows="2" placeholder="Employee of the Year 2023, Dean's List..."></textarea>
+        </div>
+        <div class="field-group">
+          <label>Volunteer / Interests</label>
+          <textarea id="interests" rows="2" placeholder="Open source contributor, Tech mentor..."></textarea>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="form-nav">
+        <button class="btn-ghost" id="prevBtn" onclick="changeStep(-1)" style="display:none">← Back</button>
+        <button class="btn-primary" id="nextBtn" onclick="changeStep(1)">Continue →</button>
+        <button class="btn-success hidden" id="generateBtn" onclick="generateResume()">✦ Generate ATS Resume</button>
+      </div>
+    </div>
+
+    <!-- Preview Side -->
+    <div class="builder-preview">
+      <div class="preview-toolbar">
+        <span class="preview-label">Live Preview</span>
+        <div class="preview-actions">
+          <button class="btn-small" onclick="downloadResumePDF()">⬇ Download PDF</button>
+        </div>
+      </div>
+      <div class="resume-preview-wrap">
+        <div class="resume-doc" id="resumeDoc">
+          <div class="preview-placeholder">
+            <span>◈</span>
+            <p>Your resume preview will appear here as you fill in your details</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ ANALYZER ░░░ -->
+<section id="tab-analyzer" class="tab-section">
+  <div class="page-header">
+    <h1>ATS Resume <span class="gradient-text">Analyzer</span></h1>
+    <p>Upload your resume and get a detailed compatibility report with actionable fixes.</p>
+  </div>
+
+  <div class="analyzer-layout">
+    <div class="analyzer-input">
+      <!-- Upload Zone -->
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('resumeFile').click()">
+        <div class="upload-icon">📄</div>
+        <h3>Drop your resume here</h3>
+        <p>Supports PDF, DOCX, TXT</p>
+        <button class="btn-primary">Choose File</button>
+        <input type="file" id="resumeFile" accept=".pdf,.txt,.doc,.docx" hidden onchange="handleFileUpload(this)" />
+      </div>
+
+      <div class="or-divider"><span>or</span></div>
+
+      <!-- Paste Text -->
+      <div class="field-group">
+        <label>Paste Resume Text</label>
+        <textarea id="resumeText" rows="8" placeholder="Paste your resume content here..."></textarea>
+      </div>
+
+      <!-- Job Description -->
+      <div class="field-group">
+        <label>Job Description <span class="optional">(optional — improves accuracy)</span></label>
+        <textarea id="jobDescText" rows="5" placeholder="Paste the job description to check keyword match..."></textarea>
+      </div>
+
+      <button class="btn-primary full-width" onclick="analyzeResume()" id="analyzeBtn">
+        <span class="ai-spark">✦</span> Analyze My Resume
+      </button>
+    </div>
+
+    <!-- Results -->
+    <div class="analyzer-results" id="analyzerResults">
+      <div class="results-placeholder">
+        <div class="placeholder-icon">🎯</div>
+        <h3>ATS Analysis Results</h3>
+        <p>Upload or paste your resume to see your ATS compatibility score and detailed feedback.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ INTERVIEW ░░░ -->
+<section id="tab-interview" class="tab-section">
+  <div class="page-header">
+    <h1>AI Interview <span class="gradient-text">Coach</span></h1>
+    <p>Practice real interviews with live video, voice recognition, and instant AI feedback.</p>
+  </div>
+
+  <!-- Setup -->
+  <div id="interviewSetup" class="interview-setup">
+    <div class="setup-card">
+      <h3>Configure Your Interview</h3>
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label>Target Role *</label>
+          <input type="text" id="ivJobTitle" placeholder="e.g. Software Engineer" value="Software Engineer" />
+        </div>
+        <div class="field-group">
+          <label>Experience Level</label>
+          <select id="ivJobLevel">
+            <option>Junior (0-2 years)</option>
+            <option selected>Mid-Level (2-5 years)</option>
+            <option>Senior (5-10 years)</option>
+            <option>Lead / Principal (10+ years)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Interview Type</label>
+          <select id="ivType">
+            <option value="behavioral">Behavioral</option>
+            <option value="technical" selected>Technical</option>
+            <option value="mixed">Mixed (Both)</option>
+            <option value="hr">HR / Culture Fit</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Number of Questions</label>
+          <select id="ivQuestions">
+            <option value="5">5 Questions (~10 min)</option>
+            <option value="8" selected>8 Questions (~20 min)</option>
+            <option value="12">12 Questions (~30 min)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Paste your resume (optional — personalizes questions)</label>
+        <textarea id="ivResume" rows="4" placeholder="Paste resume summary for personalized questions..."></textarea>
+      </div>
+
+      <div class="setup-actions">
+        <button class="btn-primary large" onclick="startInterview()">
+          🎤 Start AI Interview
+        </button>
+        <p class="setup-note">Your camera and microphone will be requested. All data stays local.</p>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="tips-card">
+      <h3>Interview Tips</h3>
+      <div class="tips-list" id="setupTips">
+        <div class="tip-item">🎯 Use the STAR method: Situation, Task, Action, Result</div>
+        <div class="tip-item">📊 Quantify your achievements with numbers</div>
+        <div class="tip-item">🔄 Practice out loud — it's very different from thinking</div>
+        <div class="tip-item">⏱️ Aim for 1-2 minute answers per question</div>
+        <div class="tip-item">👀 Maintain good eye contact with the camera</div>
+        <div class="tip-item">🧘 Take a breath before answering complex questions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interview Room -->
+  <div id="interviewRoom" class="interview-room hidden">
+    <div class="interview-header">
+      <div class="interview-meta">
+        <span id="ivCompanyName">TechCorp</span>
+        <span class="iv-separator">•</span>
+        <span id="ivJobDisplay">Software Engineer</span>
+      </div>
+      <div class="iv-progress">
+        <span id="ivQuestionCounter">Question 1 / 8</span>
+        <div class="iv-prog-bar"><div class="iv-prog-fill" id="ivProgFill" style="width:0%"></div></div>
+      </div>
+      <button class="btn-danger-sm" onclick="endInterview()">End Interview</button>
+    </div>
+
+    <div class="interview-body">
+      <!-- AI Interviewer -->
+      <div class="interviewer-panel">
+        <div class="ai-avatar-wrap">
+          <div class="ai-avatar" id="aiAvatar">
+            <div class="avatar-face">
+              <div class="avatar-eyes">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+              </div>
+              <div class="avatar-mouth" id="avatarMouth"></div>
+            </div>
+            <div class="voice-rings" id="voiceRings">
+              <div class="ring r1"></div>
+              <div class="ring r2"></div>
+              <div class="ring r3"></div>
+            </div>
+          </div>
+          <div class="interviewer-name" id="ivInterviewerName">Alex Chen</div>
+          <div class="interviewer-role">AI Interviewer</div>
+        </div>
+
+        <div class="question-card" id="questionCard">
+          <div class="q-label">Question <span id="qNum">1</span></div>
+          <p class="question-text" id="currentQuestion">Loading your interview...</p>
+        </div>
+
+        <div class="ai-feedback-box" id="aiFeedbackBox" style="display:none">
+          <div class="feedback-label">AI Feedback</div>
+          <p id="aiFeedbackText"></p>
+        </div>
+      </div>
+
+      <!-- User Side -->
+      <div class="user-panel">
+        <div class="video-wrap">
+          <video id="userVideo" autoplay muted playsinline></video>
+          <div class="video-overlay">
+            <div class="rec-indicator" id="recIndicator">● RECORDING</div>
+          </div>
+          <canvas id="videoCanvas" style="display:none"></canvas>
+        </div>
+
+        <div class="voice-input-area">
+          <div class="transcript-box" id="transcriptBox">
+            <p id="transcriptText" class="transcript-placeholder">Your answer will appear here as you speak...</p>
+          </div>
+
+          <div class="voice-controls">
+            <button class="btn-mic" id="micBtn" onclick="toggleRecording()">
+              <span class="mic-icon">🎙️</span>
+              <span id="micLabel">Start Speaking</span>
+            </button>
+            <button class="btn-submit-ans" id="submitAnsBtn" onclick="submitAnswer()" disabled>
+              Submit Answer →
+            </button>
+          </div>
+
+          <div class="answer-status" id="answerStatus"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interview Results -->
+  <div id="interviewResults" class="interview-results hidden">
+    <div class="results-header">
+      <div class="score-circle" id="finalScoreCircle">
+        <span class="score-num" id="finalScoreNum">--</span>
+        <span class="score-label">Score</span>
+      </div>
+      <div class="results-summary">
+        <h2>Interview Complete!</h2>
+        <p id="finalAssessmentText">Great job completing the interview...</p>
+      </div>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-box">
+        <h4>💪 Strengths Shown</h4>
+        <ul id="strengthsList"></ul>
+      </div>
+      <div class="result-box">
+        <h4>📈 Areas to Improve</h4>
+        <ul id="improveList"></ul>
+      </div>
+    </div>
+
+    <div class="qa-review" id="qaReview"></div>
+
+    <button class="btn-primary large" onclick="resetInterview()">Practice Again</button>
+  </div>
+</section>
+
+<!-- ░░░ CHAT ASSISTANT ░░░ -->
+<div class="chat-bubble" id="chatBubble" onclick="toggleChat()">
+  <span class="chat-icon">◈</span>
+  <span class="chat-label">Career AI</span>
+</div>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <span>◈ ResumeAI Assistant</span>
+    <button onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg ai">
+      <p>Hi! I'm your AI career coach. Ask me anything about resumes, interviews, salary negotiation, or career growth! 🚀</p>
+    </div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Ask about your resume..." onkeydown="if(event.key==='Enter') sendChat()" />
+    <button onclick="sendChat()">→</button>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-content">
+    <div class="loading-spinner"></div>
+    <p id="loadingText">Analyzing your resume...</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
